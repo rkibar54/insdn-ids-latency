@@ -1,0 +1,181 @@
+model,feat,item,ok,reason
+LogisticRegression,full,cpu_train+cpu_infer_native,True,
+LogisticRegression,full,cpu_onnx,True,
+LogisticRegression,full,gpu_train,False,scikit-learn: GPU desteği yok
+LogisticRegression,full,gpu_infer_native,False,scikit-learn: GPU desteği yok
+LogisticRegression,full,gpu_onnx,False,"InvalidArgument('[ONNXRuntimeError] : 2 : INVALID_ARGUMENT : Conflicting session configuration: explicitly added the CPU EP to the session, but also disabled fallback to the CPU EP via session configuration options.')"
+RandomForest,full,cpu_train+cpu_infer_native,True,
+RandomForest,full,cpu_onnx,True,
+RandomForest,full,gpu_train,False,scikit-learn: GPU desteği yok
+RandomForest,full,gpu_infer_native,False,scikit-learn: GPU desteği yok
+RandomForest,full,gpu_onnx,False,"InvalidArgument('[ONNXRuntimeError] : 2 : INVALID_ARGUMENT : Conflicting session configuration: explicitly added the CPU EP to the session, but also disabled fallback to the CPU EP via session configuration options.')"
+ExtraTrees,full,cpu_train+cpu_infer_native,True,
+ExtraTrees,full,cpu_onnx,True,
+ExtraTrees,full,gpu_train,False,scikit-learn: GPU desteği yok
+ExtraTrees,full,gpu_infer_native,False,scikit-learn: GPU desteği yok
+ExtraTrees,full,gpu_onnx,False,"InvalidArgument('[ONNXRuntimeError] : 2 : INVALID_ARGUMENT : Conflicting session configuration: explicitly added the CPU EP to the session, but also disabled fallback to the CPU EP via session configuration options.')"
+LightGBM_default,full,cpu_train+cpu_infer_native,True,
+LightGBM_default,full,cpu_onnx,True,
+LightGBM_default,full,gpu_train,True,
+LightGBM_default,full,gpu_infer_native,False,LightGBM: GPU yalnızca eğitimde (OpenCL); çıkarım CPU
+LightGBM_default,full,gpu_onnx,False,"InvalidArgument('[ONNXRuntimeError] : 2 : INVALID_ARGUMENT : Conflicting session configuration: explicitly added the CPU EP to the session, but also disabled fallback to the CPU EP via session configuration options.')"
+LightGBM_tuned,full,cpu_train+cpu_infer_native,True,
+LightGBM_tuned,full,cpu_onnx,True,
+LightGBM_tuned,full,gpu_train,False,"LightGBMError('Check failed: (best_split_info.left_count) > (0) at D:\\a\\1\\s\\lightgbm-python\\src\\treelearner\\serial_tree_learner.cpp, line 852 .\n')"
+LightGBM_tuned,full,gpu_infer_native,False,GPU eğitimi yapılamadı
+LightGBM_tuned,full,gpu_onnx,False,"InvalidArgument('[ONNXRuntimeError] : 2 : INVALID_ARGUMENT : Conflicting session configuration: explicitly added the CPU EP to the session, but also disabled fallback to the CPU EP via session configuration options.')"
+XGBoost,full,cpu_train+cpu_infer_native,True,
+XGBoost,full,cpu_onnx,True,
+XGBoost,full,gpu_train,True,
+XGBoost,full,gpu_infer_native,True,
+XGBoost,full,gpu_onnx,False,"InvalidArgument('[ONNXRuntimeError] : 2 : INVALID_ARGUMENT : Conflicting session configuration: explicitly added the CPU EP to the session, but also disabled fallback to the CPU EP via session configuration options.')"
+XGBoost_sqrtbal,full,cpu_train+cpu_infer_native,True,
+XGBoost_sqrtbal,full,cpu_onnx,True,
+XGBoost_sqrtbal,full,gpu_train,True,
+XGBoost_sqrtbal,full,gpu_infer_native,True,
+XGBoost_sqrtbal,full,gpu_onnx,False,"InvalidArgument('[ONNXRuntimeError] : 2 : INVALID_ARGUMENT : Conflicting session configuration: explicitly added the CPU EP to the session, but also disabled fallback to the CPU EP via session configuration options.')"
+XGBoost_tuned,full,cpu_train+cpu_infer_native,True,
+XGBoost_tuned,full,cpu_onnx,True,
+XGBoost_tuned,full,gpu_train,True,
+XGBoost_tuned,full,gpu_infer_native,True,
+XGBoost_tuned,full,gpu_onnx,False,"InvalidArgument('[ONNXRuntimeError] : 2 : INVALID_ARGUMENT : Conflicting session configuration: explicitly added the CPU EP to the session, but also disabled fallback to the CPU EP via session configuration options.')"
+CatBoost,full,cpu_train+cpu_infer_native,True,
+CatBoost,full,cpu_onnx,True,
+CatBoost,full,gpu_train,True,
+CatBoost,full,gpu_infer_native,False,"CatBoostError('catboost/libs/model/cuda/evaluator.cpp:28: Model is not one-dimensional, GPU evaluation is not supported yet')"
+CatBoost,full,gpu_onnx,False,"InvalidArgument('[ONNXRuntimeError] : 2 : INVALID_ARGUMENT : Conflicting session configuration: explicitly added the CPU EP to the session, but also disabled fallback to the CPU EP via session configuration options.')"
+CatBoost_sqrtbal,full,cpu_train+cpu_infer_native,True,
+CatBoost_sqrtbal,full,cpu_onnx,True,
+CatBoost_sqrtbal,full,gpu_train,True,
+CatBoost_sqrtbal,full,gpu_infer_native,False,"CatBoostError('catboost/libs/model/cuda/evaluator.cpp:28: Model is not one-dimensional, GPU evaluation is not supported yet')"
+CatBoost_sqrtbal,full,gpu_onnx,False,"InvalidArgument('[ONNXRuntimeError] : 2 : INVALID_ARGUMENT : Conflicting session configuration: explicitly added the CPU EP to the session, but also disabled fallback to the CPU EP via session configuration options.')"
+CatBoost_tuned,full,cpu_train+cpu_infer_native,True,
+CatBoost_tuned,full,cpu_onnx,True,
+CatBoost_tuned,full,gpu_train,True,
+CatBoost_tuned,full,gpu_infer_native,False,"CatBoostError('catboost/libs/model/cuda/evaluator.cpp:28: Model is not one-dimensional, GPU evaluation is not supported yet')"
+CatBoost_tuned,full,gpu_onnx,False,"Fail('[ONNXRuntimeError] : 1 : FAIL : This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been explicitly disabled by the user.')"
+CatBoostExt_tuned,full,cpu_train+cpu_infer_native,True,
+CatBoostExt_tuned,full,cpu_onnx,True,
+CatBoostExt_tuned,full,gpu_train,True,
+CatBoostExt_tuned,full,gpu_infer_native,False,"CatBoostError('catboost/libs/model/cuda/evaluator.cpp:28: Model is not one-dimensional, GPU evaluation is not supported yet')"
+CatBoostExt_tuned,full,gpu_onnx,False,"Fail('[ONNXRuntimeError] : 1 : FAIL : This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been explicitly disabled by the user.')"
+DNN_tuned,full,cpu_train+cpu_infer_native,True,
+DNN_tuned,full,cpu_onnx,True,
+DNN_tuned,full,gpu_train,True,
+DNN_tuned,full,gpu_infer_native,True,
+DNN_tuned,full,gpu_onnx,True,
+CNN_tuned,full,cpu_train+cpu_infer_native,True,
+CNN_tuned,full,cpu_onnx,True,
+CNN_tuned,full,gpu_train,True,
+CNN_tuned,full,gpu_infer_native,True,
+CNN_tuned,full,gpu_onnx,True,
+LSTM_tuned,full,cpu_train+cpu_infer_native,True,
+LSTM_tuned,full,cpu_onnx,True,
+LSTM_tuned,full,gpu_train,True,
+LSTM_tuned,full,gpu_infer_native,True,
+LSTM_tuned,full,gpu_onnx,False,"Fail('[ONNXRuntimeError] : 1 : FAIL : This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been explicitly disabled by the user.')"
+GRU_tuned,full,cpu_train+cpu_infer_native,True,
+GRU_tuned,full,cpu_onnx,True,
+GRU_tuned,full,gpu_train,True,
+GRU_tuned,full,gpu_infer_native,True,
+GRU_tuned,full,gpu_onnx,False,"Fail('[ONNXRuntimeError] : 1 : FAIL : This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been explicitly disabled by the user.')"
+CNN_LSTM_tuned,full,cpu_train+cpu_infer_native,True,
+CNN_LSTM_tuned,full,cpu_onnx,True,
+CNN_LSTM_tuned,full,gpu_train,True,
+CNN_LSTM_tuned,full,gpu_infer_native,True,
+CNN_LSTM_tuned,full,gpu_onnx,False,"Fail('[ONNXRuntimeError] : 1 : FAIL : This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been explicitly disabled by the user.')"
+Transformer,full,cpu_train+cpu_infer_native,True,
+Transformer,full,cpu_onnx,True,
+Transformer,full,gpu_train,True,
+Transformer,full,gpu_infer_native,True,
+Transformer,full,gpu_onnx,False,"Fail('[ONNXRuntimeError] : 1 : FAIL : This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been explicitly disabled by the user.')"
+LogisticRegression,sdn48,cpu_train+cpu_infer_native,True,
+LogisticRegression,sdn48,cpu_onnx,True,
+LogisticRegression,sdn48,gpu_train,False,scikit-learn: GPU desteği yok
+LogisticRegression,sdn48,gpu_infer_native,False,scikit-learn: GPU desteği yok
+LogisticRegression,sdn48,gpu_onnx,False,"Fail('[ONNXRuntimeError] : 1 : FAIL : This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been explicitly disabled by the user.')"
+RandomForest,sdn48,cpu_train+cpu_infer_native,True,
+RandomForest,sdn48,cpu_onnx,True,
+RandomForest,sdn48,gpu_train,False,scikit-learn: GPU desteği yok
+RandomForest,sdn48,gpu_infer_native,False,scikit-learn: GPU desteği yok
+RandomForest,sdn48,gpu_onnx,False,"Fail('[ONNXRuntimeError] : 1 : FAIL : This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been explicitly disabled by the user.')"
+ExtraTrees,sdn48,cpu_train+cpu_infer_native,True,
+ExtraTrees,sdn48,cpu_onnx,True,
+ExtraTrees,sdn48,gpu_train,False,scikit-learn: GPU desteği yok
+ExtraTrees,sdn48,gpu_infer_native,False,scikit-learn: GPU desteği yok
+ExtraTrees,sdn48,gpu_onnx,False,"Fail('[ONNXRuntimeError] : 1 : FAIL : This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been explicitly disabled by the user.')"
+LightGBM_default,sdn48,cpu_train+cpu_infer_native,True,
+LightGBM_default,sdn48,cpu_onnx,True,
+LightGBM_default,sdn48,gpu_train,True,
+LightGBM_default,sdn48,gpu_infer_native,False,LightGBM: GPU yalnızca eğitimde (OpenCL); çıkarım CPU
+LightGBM_default,sdn48,gpu_onnx,False,"Fail('[ONNXRuntimeError] : 1 : FAIL : This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been explicitly disabled by the user.')"
+LightGBM_tuned,sdn48,cpu_train+cpu_infer_native,True,
+LightGBM_tuned,sdn48,cpu_onnx,True,
+LightGBM_tuned,sdn48,gpu_train,True,
+LightGBM_tuned,sdn48,gpu_infer_native,False,LightGBM: GPU yalnızca eğitimde (OpenCL); çıkarım CPU
+LightGBM_tuned,sdn48,gpu_onnx,False,"Fail('[ONNXRuntimeError] : 1 : FAIL : This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been explicitly disabled by the user.')"
+XGBoost,sdn48,cpu_train+cpu_infer_native,True,
+XGBoost,sdn48,cpu_onnx,True,
+XGBoost,sdn48,gpu_train,True,
+XGBoost,sdn48,gpu_infer_native,True,
+XGBoost,sdn48,gpu_onnx,False,"Fail('[ONNXRuntimeError] : 1 : FAIL : This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been explicitly disabled by the user.')"
+XGBoost_sqrtbal,sdn48,cpu_train+cpu_infer_native,True,
+XGBoost_sqrtbal,sdn48,cpu_onnx,True,
+XGBoost_sqrtbal,sdn48,gpu_train,True,
+XGBoost_sqrtbal,sdn48,gpu_infer_native,True,
+XGBoost_sqrtbal,sdn48,gpu_onnx,False,"Fail('[ONNXRuntimeError] : 1 : FAIL : This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been explicitly disabled by the user.')"
+XGBoost_tuned,sdn48,cpu_train+cpu_infer_native,True,
+XGBoost_tuned,sdn48,cpu_onnx,True,
+XGBoost_tuned,sdn48,gpu_train,True,
+XGBoost_tuned,sdn48,gpu_infer_native,True,
+XGBoost_tuned,sdn48,gpu_onnx,False,"Fail('[ONNXRuntimeError] : 1 : FAIL : This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been explicitly disabled by the user.')"
+CatBoost,sdn48,cpu_train+cpu_infer_native,True,
+CatBoost,sdn48,cpu_onnx,True,
+CatBoost,sdn48,gpu_train,True,
+CatBoost,sdn48,gpu_infer_native,False,"CatBoostError('catboost/libs/model/cuda/evaluator.cpp:28: Model is not one-dimensional, GPU evaluation is not supported yet')"
+CatBoost,sdn48,gpu_onnx,False,"Fail('[ONNXRuntimeError] : 1 : FAIL : This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been explicitly disabled by the user.')"
+CatBoost_sqrtbal,sdn48,cpu_train+cpu_infer_native,True,
+CatBoost_sqrtbal,sdn48,cpu_onnx,True,
+CatBoost_sqrtbal,sdn48,gpu_train,True,
+CatBoost_sqrtbal,sdn48,gpu_infer_native,False,"CatBoostError('catboost/libs/model/cuda/evaluator.cpp:28: Model is not one-dimensional, GPU evaluation is not supported yet')"
+CatBoost_sqrtbal,sdn48,gpu_onnx,False,"Fail('[ONNXRuntimeError] : 1 : FAIL : This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been explicitly disabled by the user.')"
+CatBoost_tuned,sdn48,cpu_train+cpu_infer_native,True,
+CatBoost_tuned,sdn48,cpu_onnx,True,
+CatBoost_tuned,sdn48,gpu_train,True,
+CatBoost_tuned,sdn48,gpu_infer_native,False,"CatBoostError('catboost/libs/model/cuda/evaluator.cpp:28: Model is not one-dimensional, GPU evaluation is not supported yet')"
+CatBoost_tuned,sdn48,gpu_onnx,False,"Fail('[ONNXRuntimeError] : 1 : FAIL : This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been explicitly disabled by the user.')"
+CatBoostExt_tuned,sdn48,cpu_train+cpu_infer_native,True,
+CatBoostExt_tuned,sdn48,cpu_onnx,True,
+CatBoostExt_tuned,sdn48,gpu_train,True,
+CatBoostExt_tuned,sdn48,gpu_infer_native,False,"CatBoostError('catboost/libs/model/cuda/evaluator.cpp:28: Model is not one-dimensional, GPU evaluation is not supported yet')"
+CatBoostExt_tuned,sdn48,gpu_onnx,False,"Fail('[ONNXRuntimeError] : 1 : FAIL : This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been explicitly disabled by the user.')"
+DNN_tuned,sdn48,cpu_train+cpu_infer_native,True,
+DNN_tuned,sdn48,cpu_onnx,True,
+DNN_tuned,sdn48,gpu_train,True,
+DNN_tuned,sdn48,gpu_infer_native,True,
+DNN_tuned,sdn48,gpu_onnx,True,
+CNN_tuned,sdn48,cpu_train+cpu_infer_native,True,
+CNN_tuned,sdn48,cpu_onnx,True,
+CNN_tuned,sdn48,gpu_train,True,
+CNN_tuned,sdn48,gpu_infer_native,True,
+CNN_tuned,sdn48,gpu_onnx,True,
+LSTM_tuned,sdn48,cpu_train+cpu_infer_native,True,
+LSTM_tuned,sdn48,cpu_onnx,True,
+LSTM_tuned,sdn48,gpu_train,True,
+LSTM_tuned,sdn48,gpu_infer_native,True,
+LSTM_tuned,sdn48,gpu_onnx,False,"Fail('[ONNXRuntimeError] : 1 : FAIL : This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been explicitly disabled by the user.')"
+GRU_tuned,sdn48,cpu_train+cpu_infer_native,True,
+GRU_tuned,sdn48,cpu_onnx,True,
+GRU_tuned,sdn48,gpu_train,True,
+GRU_tuned,sdn48,gpu_infer_native,True,
+GRU_tuned,sdn48,gpu_onnx,False,"Fail('[ONNXRuntimeError] : 1 : FAIL : This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been explicitly disabled by the user.')"
+CNN_LSTM_tuned,sdn48,cpu_train+cpu_infer_native,True,
+CNN_LSTM_tuned,sdn48,cpu_onnx,True,
+CNN_LSTM_tuned,sdn48,gpu_train,True,
+CNN_LSTM_tuned,sdn48,gpu_infer_native,True,
+CNN_LSTM_tuned,sdn48,gpu_onnx,False,"Fail('[ONNXRuntimeError] : 1 : FAIL : This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been explicitly disabled by the user.')"
+Transformer,sdn48,cpu_train+cpu_infer_native,True,
+Transformer,sdn48,cpu_onnx,True,
+Transformer,sdn48,gpu_train,True,
+Transformer,sdn48,gpu_infer_native,True,
+Transformer,sdn48,gpu_onnx,False,"Fail('[ONNXRuntimeError] : 1 : FAIL : This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been explicitly disabled by the user.')"

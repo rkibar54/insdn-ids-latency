@@ -1,0 +1,17 @@
+{
+ "python": "3.13.9",
+ "os": "Windows-11-10.0.26300-SP0",
+ "processor": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+ "logical_cpus": 12,
+ "numpy": "2.3.0",
+ "pandas": "2.3.3",
+ "scikit-learn": "1.7.2",
+ "lightgbm": "4.6.0",
+ "xgboost": "3.2.0",
+ "catboost": "1.2.10",
+ "torch": "2.14.1+cpu",
+ "ram_gb": 15.8,
+ "dl_device": "cpu",
+ "gpu": null,
+ "dl_config": "{\"MODELS\": [\"DNN\", \"CNN\", \"LSTM\", \"GRU\", \"CNN_LSTM\", \"Transformer\"], \"MAX_EPOCHS\": 30, \"PATIENCE\": 5, \"LR\": 0.001, \"WEIGHT_DECAY\": 1e-05, \"VAL_FRAC\": 0.1, \"BATCH\": {\"default\": 1024, \"Transformer\": 512}, \"CLASS_WEIGHTING\": \"sqrt_inv\", \"AMP\": false}"
+}

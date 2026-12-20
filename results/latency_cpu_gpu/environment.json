@@ -1,0 +1,57 @@
+{
+ "os": "Windows-11-10.0.26300-SP0",
+ "python": "3.13.9",
+ "cpu": "Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz",
+ "physical_cores": 6,
+ "logical_cpus": 12,
+ "ram_gb": 15.8,
+ "cpu_freq_mhz": {
+  "current": 2592.0,
+  "min": 0.0,
+  "max": 2592.0
+ },
+ "power_plugged": true,
+ "power_scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Dengeli)",
+ "turbo_declared": "off",
+ "pin_core": 2,
+ "train_threads": 12,
+ "gpu": "NVIDIA GeForce GTX 1650 Ti",
+ "cuda": "13.0",
+ "nvidia_smi": "NVIDIA GeForce GTX 1650 Ti, 621.47, 4096 MiB",
+ "libs": {
+  "numpy": "2.3.0",
+  "pandas": "2.3.3",
+  "sklearn": "1.7.2",
+  "lightgbm": "4.6.0",
+  "xgboost": "3.2.0",
+  "catboost": "1.2.10",
+  "torch": "2.14.1+cu130",
+  "onnx": "1.24.0",
+  "onnxruntime": "1.32.0",
+  "skl2onnx": "1.21.0",
+  "onnxmltools": "1.17.0"
+ },
+ "protocol": {
+  "N_SINGLE": 1000,
+  "REPS": 5,
+  "WARMUP": 200,
+  "BATCH_SIZES": [
+   64,
+   1024
+  ],
+  "BATCH_CALLS": 100,
+  "FULL_REPS": 10,
+  "TIMING_FOLDS": [
+   0
+  ],
+  "inference_threads": 1,
+  "gc_disabled": true,
+  "timer": "time.perf_counter_ns"
+ },
+ "finished": "2026-12-20 00:30",
+ "cpu_freq_mhz_end": {
+  "current": 2592.0,
+  "min": 0.0,
+  "max": 2592.0
+ }
+}

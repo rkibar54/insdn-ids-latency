@@ -1,0 +1,66 @@
+feat,fold,model,device,fit_s,epochs,note
+full,0,LogisticRegression,cpu,17.151940399984596,,12 iş parçacığı
+full,0,RandomForest,cpu,15.395350599981612,,12 iş parçacığı
+full,0,ExtraTrees,cpu,13.981890700000804,,12 iş parçacığı
+full,0,LightGBM_default,cpu,6.126710500015179,,12 iş parçacığı
+full,0,LightGBM_default,cuda,15.228708899987396,,GPU'da eğitim
+full,0,LightGBM_tuned,cpu,5.817504799982999,,12 iş parçacığı
+full,0,XGBoost,cpu,15.775143900013065,,12 iş parçacığı
+full,0,XGBoost,cuda,6.992027000000235,,GPU'da eğitim
+full,0,XGBoost_sqrtbal,cpu,15.416872700006934,,12 iş parçacığı
+full,0,XGBoost_sqrtbal,cuda,6.833337599993683,,GPU'da eğitim
+full,0,XGBoost_tuned,cpu,27.764576799992938,,12 iş parçacığı
+full,0,XGBoost_tuned,cuda,13.321907800011104,,GPU'da eğitim
+full,0,CatBoost,cpu,36.06436479999684,,12 iş parçacığı
+full,0,CatBoost,cuda,4.529083999979775,,GPU'da eğitim
+full,0,CatBoost_sqrtbal,cpu,37.40265720000025,,12 iş parçacığı
+full,0,CatBoost_sqrtbal,cuda,4.57959470001515,,GPU'da eğitim
+full,0,CatBoost_tuned,cpu,66.06856709998101,,12 iş parçacığı
+full,0,CatBoost_tuned,cuda,7.560180200001923,,GPU'da eğitim
+full,0,CatBoostExt_tuned,cpu,202.47389389999444,,12 iş parçacığı
+full,0,CatBoostExt_tuned,cuda,12.760266099998262,,GPU'da eğitim
+full,0,DNN_tuned,cpu,32.92321280000033,21.0,12 iş parçacığı
+full,0,DNN_tuned,cuda,12.185793000011472,16.0,GPU'da eğitim
+full,0,CNN_tuned,cpu,1091.5047128000006,20.0,12 iş parçacığı
+full,0,CNN_tuned,cuda,133.4652708999929,10.0,GPU'da eğitim
+full,0,LSTM_tuned,cpu,1685.4967628000013,16.0,12 iş parçacığı
+full,0,LSTM_tuned,cuda,602.3999757999845,16.0,GPU'da eğitim
+full,0,GRU_tuned,cpu,2083.287267100008,25.0,12 iş parçacığı
+full,0,GRU_tuned,cuda,192.23454529998708,27.0,GPU'da eğitim
+full,0,CNN_LSTM_tuned,cpu,844.9345093999873,23.0,12 iş parçacığı
+full,0,CNN_LSTM_tuned,cuda,138.3320557999832,13.0,GPU'da eğitim
+full,0,Transformer,cpu,7587.369914799987,13.0,12 iş parçacığı
+full,0,Transformer,cuda,537.4521233999985,12.0,GPU'da eğitim
+sdn48,0,LogisticRegression,cpu,21.37094209998031,,12 iş parçacığı
+sdn48,0,RandomForest,cpu,12.150020599976417,,12 iş parçacığı
+sdn48,0,ExtraTrees,cpu,14.11287050001556,,12 iş parçacığı
+sdn48,0,LightGBM_default,cpu,5.783672699995805,,12 iş parçacığı
+sdn48,0,LightGBM_default,cuda,15.203080200008117,,GPU'da eğitim
+sdn48,0,LightGBM_tuned,cpu,20.55009429997881,,12 iş parçacığı
+sdn48,0,LightGBM_tuned,cuda,123.71706890000496,,GPU'da eğitim
+sdn48,0,XGBoost,cpu,12.712586300011026,,12 iş parçacığı
+sdn48,0,XGBoost,cuda,6.505152400000952,,GPU'da eğitim
+sdn48,0,XGBoost_sqrtbal,cpu,12.517522899986943,,12 iş parçacığı
+sdn48,0,XGBoost_sqrtbal,cuda,5.832587699987926,,GPU'da eğitim
+sdn48,0,XGBoost_tuned,cpu,30.4504195000045,,12 iş parçacığı
+sdn48,0,XGBoost_tuned,cuda,18.474066399998264,,GPU'da eğitim
+sdn48,0,CatBoost,cpu,31.618314599996665,,12 iş parçacığı
+sdn48,0,CatBoost,cuda,4.166985600022599,,GPU'da eğitim
+sdn48,0,CatBoost_sqrtbal,cpu,31.51184859999921,,12 iş parçacığı
+sdn48,0,CatBoost_sqrtbal,cuda,4.294782100012526,,GPU'da eğitim
+sdn48,0,CatBoost_tuned,cpu,10.521948399982648,,12 iş parçacığı
+sdn48,0,CatBoost_tuned,cuda,1.7368584000214469,,GPU'da eğitim
+sdn48,0,CatBoostExt_tuned,cpu,67.1009527000133,,12 iş parçacığı
+sdn48,0,CatBoostExt_tuned,cuda,5.053859199979343,,GPU'da eğitim
+sdn48,0,DNN_tuned,cpu,43.82840140000917,12.0,12 iş parçacığı
+sdn48,0,DNN_tuned,cuda,8.936307500000112,13.0,GPU'da eğitim
+sdn48,0,CNN_tuned,cpu,139.16089509997985,10.0,12 iş parçacığı
+sdn48,0,CNN_tuned,cuda,29.01295120001305,10.0,GPU'da eğitim
+sdn48,0,LSTM_tuned,cpu,905.2727831000228,21.0,12 iş parçacığı
+sdn48,0,LSTM_tuned,cuda,102.59159339999314,17.0,GPU'da eğitim
+sdn48,0,GRU_tuned,cpu,583.2553031000134,18.0,12 iş parçacığı
+sdn48,0,GRU_tuned,cuda,143.46377040000516,23.0,GPU'da eğitim
+sdn48,0,CNN_LSTM_tuned,cpu,394.39983760000905,14.0,12 iş parçacığı
+sdn48,0,CNN_LSTM_tuned,cuda,182.02191779998248,26.0,GPU'da eğitim
+sdn48,0,Transformer,cpu,4726.982162100001,15.0,12 iş parçacığı
+sdn48,0,Transformer,cuda,474.36011480001616,22.0,GPU'da eğitim

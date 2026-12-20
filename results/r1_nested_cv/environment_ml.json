@@ -1,0 +1,16 @@
+{
+ "python": "3.13.9",
+ "os": "Windows-11-10.0.26300-SP0",
+ "processor": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+ "logical_cpus": 12,
+ "numpy": "2.3.0",
+ "pandas": "2.3.3",
+ "scikit-learn": "1.7.2",
+ "lightgbm": "4.6.0",
+ "xgboost": "3.2.0",
+ "catboost": "1.2.10",
+ "torch": "2.14.1+cpu",
+ "ram_gb": 15.8,
+ "train_threads": 12,
+ "gpu_used_for_tree_models": false
+}

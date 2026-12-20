@@ -1,0 +1,138 @@
+{
+ "LightGBM": {
+  "n_estimators": [
+   "100",
+   "200",
+   "300",
+   "500"
+  ],
+  "learning_rate": [
+   "0.01",
+   "0.05",
+   "0.1"
+  ],
+  "max_depth": [
+   "-1",
+   "5",
+   "10",
+   "15"
+  ],
+  "num_leaves": [
+   "15",
+   "31",
+   "63",
+   "127"
+  ],
+  "min_child_samples": [
+   "2",
+   "5",
+   "10",
+   "20"
+  ],
+  "subsample": [
+   "0.7",
+   "0.8",
+   "1.0"
+  ],
+  "colsample_bytree": [
+   "0.7",
+   "0.8",
+   "1.0"
+  ]
+ },
+ "XGBoost": {
+  "n_estimators": [
+   "100",
+   "200",
+   "300",
+   "500"
+  ],
+  "learning_rate": [
+   "0.01",
+   "0.05",
+   "0.1"
+  ],
+  "max_depth": [
+   "3",
+   "6",
+   "9",
+   "12"
+  ],
+  "min_child_weight": [
+   "0.5",
+   "1",
+   "3",
+   "5"
+  ],
+  "subsample": [
+   "0.7",
+   "0.8",
+   "1.0"
+  ],
+  "colsample_bytree": [
+   "0.7",
+   "0.8",
+   "1.0"
+  ]
+ },
+ "CatBoost": {
+  "iterations": [
+   "100",
+   "200",
+   "300",
+   "500"
+  ],
+  "learning_rate": [
+   "0.01",
+   "0.05",
+   "0.1",
+   "0.2"
+  ],
+  "depth": [
+   "4",
+   "6",
+   "8"
+  ],
+  "l2_leaf_reg": [
+   "1",
+   "3",
+   "5",
+   "10"
+  ]
+ },
+ "CatBoostExt": {
+  "iterations": [
+   "200",
+   "300",
+   "500"
+  ],
+  "learning_rate": [
+   "0.05",
+   "0.1",
+   "0.2",
+   "0.3",
+   "0.5"
+  ],
+  "depth": [
+   "4",
+   "6",
+   "8"
+  ],
+  "l2_leaf_reg": [
+   "0.1",
+   "0.5",
+   "1",
+   "3"
+  ],
+  "auto_class_weights": [
+   "None",
+   "SqrtBalanced",
+   "Balanced"
+  ]
+ },
+ "n_iter": 30,
+ "n_inner": 3,
+ "n_outer": 5,
+ "seed": 42,
+ "scoring_refit": "f1_macro"
+}
