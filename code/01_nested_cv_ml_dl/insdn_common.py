@@ -1,11 +1,10 @@
 """
-InSDN revizyon deneyleri - ortak yardimci modul.
+InSDN experiments - shared helper module.
 
-01_ml_nested_cv.ipynb, 02_dl_models.ipynb ve 03_analysis.ipynb bu dosyayi kullanir.
-Boylece veri hazirlama, DIS fold'lar ve metrik hesaplari tum deneylerde birebir aynidir
-(Hakem 1 madde 3: eslestirilmis istatistiksel testler ancak boyle mumkun).
+Used by 01_ml_nested_cv.ipynb, 02_dl_models.ipynb and 03_analysis.ipynb, so that data preparation,
+OUTER folds and metrics are identical in all experiments (a prerequisite for the paired statistical tests).
 
-Bu dosyayi notebook'larla ayni klasore koyun. InSDN CSV'leri ./InSDN/ altinda olmali.
+Keep this file in the same folder as the notebooks. The InSDN CSV files must be in ./InSDN/.
 """
 import os
 import json
@@ -22,17 +21,17 @@ from sklearn.metrics import (precision_recall_fscore_support, accuracy_score,
                              f1_score, make_scorer)
 
 # =====================================================================
-# AYARLAR  (tum notebook'lar icin tek yer; degistirirseniz HEPSINI yeniden calistirin)
+# SETTINGS  (shared by all notebooks; if changed, rerun ALL of them)
 # =====================================================================
 CFG = dict(
     DATA_DIR="InSDN",
     FILES=["Normal_data.csv", "metasploitable-2.csv", "OVS.csv"],
     OUT_DIR="results",
     SEED=42,
-    N_OUTER=5,        # dis fold sayisi: raporlanan TUM metrikler bu fold'larin test kisimlarindan
-    N_INNER=3,        # ic fold sayisi: hiperparametre aramasi (yalnizca dis egitim kismi icinde)
-    N_ITER=30,        # RandomizedSearchCV butcesi (makaledeki ile ayni)
-    DEDUP=True,       # birebir ayni satirlari at (ayni satirin hem egitimde hem testte olmasini engeller)
+    N_OUTER=5,        # number of outer folds: ALL reported metrics come from their test parts
+    N_INNER=3,        # number of inner folds: hyperparameter search (within the outer training part only)
+    N_ITER=30,        # RandomizedSearchCV budget (as in the paper)
+    DEDUP=True,       # drop exact duplicate rows (prevents the same row from being in both training and test)
     FEATURE_SETS=["full", "sdn48"],
 )
 
@@ -53,10 +52,10 @@ MINORITY = ["U2R", "BOTNET", "Web-Attack", "BFA"]
 
 
 # =====================================================================
-# VERI
+# DATA
 # =====================================================================
 def load_insdn(cfg=CFG, verbose=True):
-    """InSDN'i yukler, temizler; her adimdaki sinif sayilarini dondurur (Tablo 3 icin)."""
+    """Loads and cleans InSDN; returns the class counts after each step."""
     paths = [os.path.join(cfg["DATA_DIR"], f) for f in cfg["FILES"]]
     df = pd.concat([pd.read_csv(p, low_memory=False) for p in paths], ignore_index=True)
     df.columns = df.columns.str.strip()
@@ -74,7 +73,7 @@ def load_insdn(cfg=CFG, verbose=True):
     info["n_dropped_nan_inf"] = int(n0 - len(df))
     info["counts_clean"] = {k: int(v) for k, v in df["Label"].value_counts().items()}
 
-    # Tekrar eden satirlar: birebir ayni (ozellik+etiket) ve celiskili (ayni ozellik, farkli etiket)
+    # Repeated rows: exact duplicates (features + label) and conflicting vectors (same features, different labels)
     h = pd.util.hash_pandas_object(df[feat_cols], index=False)
     info["n_exact_duplicates"] = int(df.duplicated().sum())
     lab_per_hash = df.groupby(h.values)["Label"].nunique()
@@ -91,22 +90,22 @@ def load_insdn(cfg=CFG, verbose=True):
 
     missing = [c for c in SDN48 if c not in df.columns]
     if missing:
-        raise ValueError(f"SDN48 ozelliklerinden eksik olanlar: {missing}")
+        raise ValueError(f"Missing SDN48 features: {missing}")
 
     class_names = sorted(df["Label"].unique())
     info["class_names"] = class_names
     y = np.array([class_names.index(v) for v in df["Label"]], dtype=np.int64)
 
-    # Kucuk sinif kontrolu (nested CV icin her sinifta yeterli ornek olmali)
+    # Small-class check (nested CV needs enough samples in every class)
     min_needed = cfg["N_OUTER"] * cfg["N_INNER"]
     for c, n in info["counts_final"].items():
         if n < min_needed:
-            warnings.warn(f"'{c}' sinifinda {n} ornek var (< N_OUTER*N_INNER={min_needed}). "
-                          f"Ic fold'larda bu sinif cok az temsil edilecek.")
+            warnings.warn(f"Class '{c}' has {n} samples (< N_OUTER*N_INNER={min_needed}). "
+                          f"It will be very sparsely represented in the inner folds.")
 
     if verbose:
-        print(f"Ham satir: {info['n_raw']:,} | NaN/inf atilan: {info['n_dropped_nan_inf']:,} | "
-              f"birebir tekrar: {info['n_exact_duplicates']:,} | celiskili vektor: "
+        print(f"Raw rows: {info['n_raw']:,} | dropped NaN/inf: {info['n_dropped_nan_inf']:,} | "
+              f"exact duplicates: {info['n_exact_duplicates']:,} | conflicting vectors: "
               f"{info['n_conflicting_feature_vectors']:,} | final: {info['n_final']:,}")
         print(pd.DataFrame({"clean": info["counts_clean"], "final": info["counts_final"]}).to_string())
     return df, y, class_names, info
@@ -121,7 +120,7 @@ def make_feature_sets(df):
 
 
 def get_outer_folds(y, cfg=CFG):
-    """Dis fold'lari bir kez uretir ve diske kaydeder; sonraki tum notebook'lar AYNI fold'lari kullanir."""
+    """Creates the outer folds once and stores them on disk; all later notebooks use the SAME folds."""
     os.makedirs(cfg["OUT_DIR"], exist_ok=True)
     path = os.path.join(cfg["OUT_DIR"], "outer_folds.npz")
     yh = hashlib.md5(np.ascontiguousarray(y).tobytes()).hexdigest()
@@ -129,22 +128,22 @@ def get_outer_folds(y, cfg=CFG):
         d = np.load(path, allow_pickle=False)
         if str(d["y_hash"]) == yh and int(d["n_outer"]) == cfg["N_OUTER"] and int(d["seed"]) == cfg["SEED"]:
             fold_id = d["fold_id"]
-            print(f"Dis fold'lar diskten yuklendi: {path}")
+            print(f"Outer folds loaded from disk: {path}")
         else:
-            raise RuntimeError("outer_folds.npz mevcut veriyle/ayarlarla uyusmuyor. "
-                               "Ayarlari degistirdiyseniz results klasorunu silip bastan calistirin.")
+            raise RuntimeError("outer_folds.npz does not match the current data/settings. "
+                               "If the settings were changed, delete the results folder and start again.")
     else:
         fold_id = np.full(len(y), -1, dtype=np.int64)
         skf = StratifiedKFold(cfg["N_OUTER"], shuffle=True, random_state=cfg["SEED"])
         for k, (_, te) in enumerate(skf.split(np.zeros(len(y)), y)):
             fold_id[te] = k
         np.savez(path, fold_id=fold_id, y_hash=yh, n_outer=cfg["N_OUTER"], seed=cfg["SEED"])
-        print(f"Dis fold'lar olusturuldu ve kaydedildi: {path}")
+        print(f"Outer folds created and saved: {path}")
     return [(np.where(fold_id != k)[0], np.where(fold_id == k)[0]) for k in range(cfg["N_OUTER"])]
 
 
 # =====================================================================
-# METRIKLER
+# METRICS
 # =====================================================================
 def fold_metric_rows(feat, model, fold, y_true, y_pred, class_names):
     K = len(class_names)
@@ -172,7 +171,7 @@ def align_proba(proba, model_classes, K):
 
 
 def make_search_scoring(class_names, minority=MINORITY):
-    """Arama sirasinda macro-F1'e ek olarak azinlik sinif F1'lerini de kaydeder (Hakem 1 madde 2)."""
+    """Records the F1-scores of the minority classes in addition to macro-F1 during the search."""
     sc = {"f1_macro": "f1_macro", "accuracy": "accuracy"}
     for c in minority:
         if c in class_names:
@@ -182,19 +181,19 @@ def make_search_scoring(class_names, minority=MINORITY):
 
 
 # =====================================================================
-# GECIKME (Hakem 2: per-flow inference latency)
+# LATENCY (per-flow inference latency)
 # =====================================================================
 def measure_latency(predict_fn, X, n_single=300, n_batch_max=20000, repeats=3, seed=42):
     """
-    Tek is parcacigi (threadpool_limits=1) altinda akis basina cikarim suresi (mikrosaniye).
-      us_batch          : toplu tahmin suresi / satir sayisi (medyan, `repeats` tekrar)
-      us_single_median  : tek akis (1 satir) tahmini, medyan
-      us_single_p95     : tek akis tahmini, 95. yuzdelik (gercek zamanli kullanim icin onemli)
+    Inference time per flow (microseconds) with one thread (threadpool_limits=1).
+      us_batch          : batch prediction time / number of rows (median over `repeats` repetitions)
+      us_single_median  : single-flow (1 row) prediction, median
+      us_single_p95     : single-flow prediction, 95th percentile
     """
     from threadpoolctl import threadpool_limits
     rng = np.random.RandomState(seed)
     with threadpool_limits(limits=1):
-        predict_fn(X[:10])  # isinma
+        predict_fn(X[:10])  # warm-up
         nb = min(len(X), n_batch_max)
         Xb = X[rng.choice(len(X), nb, replace=False)]
         tb = []
@@ -210,7 +209,7 @@ def measure_latency(predict_fn, X, n_single=300, n_batch_max=20000, repeats=3, s
 
 
 # =====================================================================
-# ISTATISTIK
+# STATISTICS
 # =====================================================================
 def ci95_t(x):
     x = np.asarray(x, float); n = len(x)
@@ -218,7 +217,7 @@ def ci95_t(x):
 
 
 def wilson_ci(k, n, alpha=0.05):
-    """Kucuk n icin oran (recall) guven araligi. U2R gibi 17 ornekli siniflarda fold-std'den daha durust."""
+    """Wilson confidence interval of a proportion (recall); suitable for very small classes such as U2R (17 flows)."""
     if n == 0:
         return (np.nan, np.nan)
     z = stats.norm.ppf(1 - alpha / 2)
@@ -230,8 +229,8 @@ def wilson_ci(k, n, alpha=0.05):
 
 
 def corrected_resampled_ttest(a, b, n_train, n_test):
-    """Nadeau & Bengio (2003) duzeltilmis yeniden ornekleme t-testi. CV fold'lari bagimsiz olmadigi icin
-    klasik eslestirilmis t-testi I. tip hatayi sisirir; bu duzeltme onu dengeler."""
+    """Corrected resampled t-test of Nadeau & Bengio (2003). CV folds are not independent, which inflates the
+    type I error of the classical paired t-test; this correction accounts for it."""
     d = np.asarray(b, float) - np.asarray(a, float)
     k = len(d)
     var = d.var(ddof=1)
@@ -270,18 +269,18 @@ def holm(pvals):
 
 
 def append_csv(path, df):
-    """Sutunlari farkli olabilen satirlari guvenle ekler (oku + birlestir + yaz)."""
+    """Safely appends rows whose columns may differ (read + concatenate + write)."""
     if os.path.exists(path):
         df = pd.concat([pd.read_csv(path, low_memory=False), df], ignore_index=True)
     df.to_csv(path, index=False)
 
 
 # =====================================================================
-# SONUC DEPOSU (uzun calismalar icin kaldigi yerden devam)
+# RESULT STORE (resume long runs)
 # =====================================================================
 class ResultStore:
-    """Her (ozellik seti, model, fold) bittiginde sonuclari diske ekler.
-    Notebook yarida kesilirse tekrar calistirildiginda biten isleri atlar."""
+    """Appends the results to disk after each (feature set, model, fold).
+    If a notebook is interrupted and run again, finished jobs are skipped."""
 
     def __init__(self, out_dir, prefix):
         self.out_dir = out_dir
@@ -307,7 +306,7 @@ class ResultStore:
 
 
 def load_oof(out_dir, feat, model, n, K):
-    """Bir modelin tum dis fold tahminlerini birlestirir -> (n, K) olasilik matrisi."""
+    """Pools the outer-fold predictions of a model -> (n, K) probability matrix."""
     P = np.full((n, K), np.nan, dtype=np.float32)
     d = os.path.join(out_dir, "oof")
     files = [f for f in os.listdir(d) if f.startswith(f"{feat}__{model}__fold")]
@@ -320,7 +319,7 @@ def load_oof(out_dir, feat, model, n, K):
 
 
 # =====================================================================
-# ORTAM KAYDI (Hakem 2: donanim/yazilim seffafligi)
+# ENVIRONMENT RECORD (hardware/software)
 # =====================================================================
 def save_environment(out_dir, name, extra=None):
     import sklearn
