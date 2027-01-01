@@ -1,0 +1,11 @@
+{
+  "python": "3.13.9",
+  "os": "Windows-11-10.0.26300-SP0",
+  "sklearn": "1.7.2",
+  "xgboost": "3.2.0",
+  "catboost": "1.2.10",
+  "pandas": "2.3.3",
+  "n_rows": 343889,
+  "n_exact_duplicates": 159064,
+  "threads": 12
+}
